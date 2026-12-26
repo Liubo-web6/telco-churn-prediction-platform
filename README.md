@@ -127,7 +127,7 @@ GROUP BY p.risk_level;
 | GET | `/api/dashboard/summary` | 汇总数字（客户数、风险分布、预测流失、平均概率、最优模型） |
 | GET | `/api/dashboard/trend` | 按天统计预测次数 |
 
-**界面截图**：看板（见顶部图）、[单条预测](docs/screenshots/predict.png)、[批量预测](docs/screenshots/predict-batch.png)、[风险名单](docs/screenshots/risk.png)、[模型信息](docs/screenshots/model.png)、[登录页](docs/screenshots/login.png)。
+**界面截图**：看板（见「核心结果」）、[单条预测](docs/screenshots/predict.png)、[批量预测](docs/screenshots/predict-batch.png)、[风险名单](docs/screenshots/risk.png)、[模型信息](docs/screenshots/model.png)、[登录页](docs/screenshots/login.png)。
 
 ![单条预测](docs/screenshots/predict.png)
 
