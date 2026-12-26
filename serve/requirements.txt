@@ -1,5 +1,5 @@
 # 模型服务依赖清单（P2）
-# 安装：C:/python313/python.exe -m pip install -r serve/requirements.txt
+# 安装：python -m pip install -r serve/requirements.txt
 # 版本固定为本地训练 / 保存模型时的版本，保证 Docker 镜像反序列化 joblib 模型与本地完全一致
 fastapi==0.168.4
 uvicorn[standard]==0.58.0

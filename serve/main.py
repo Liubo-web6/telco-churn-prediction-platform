@@ -1,8 +1,8 @@
 """P2 模型服务：把 06 的随机森林模型封装成 HTTP 接口（FastAPI）。
 
-启动（两种方式都可以，在 C:\\xm1 目录下）：
-    方式一（推荐）：C:/python313/python.exe -m uvicorn serve.main:app --host 127.0.0.1 --port 8000
-    方式二（直接运行）：C:/python313/python.exe serve/main.py
+启动（两种方式都可以，在仓库根目录下）：
+    方式一（推荐）：python -m uvicorn serve.main:app --host 127.0.0.1 --port 8000
+    方式二（直接运行）：python serve/main.py
 接口文档（自动生成）：http://127.0.0.1:8000/docs
 说明：/docs 只是接口调试页，真正的可视化前端在 web\\（P4 Vue 项目），不要直接运行 predictor.py。
 

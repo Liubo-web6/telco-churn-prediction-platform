@@ -16,12 +16,12 @@
 
 | 想看什么 | 去哪里 |
 |---|---|
-| 原始数据 / 清洗后数据 / 训练测试划分 | `data/` |
+| 原始数据 / 清洗后数据 / 训练测试划分（来源、许可、字段说明见 [`data/README.md`](data/README.md)） | `data/` |
 | 11 个 notebook（按 01 → 11 顺序运行） | `notebooks/` |
 | 论文图表 图 1–图 11 | `docs/figures/` |
 | 系统架构图、E-R 图、界面截图 | `docs/screenshots/` |
 | 结果 CSV（三模型指标、逐样本预测、学习曲线、特征重要性、阈值/误差分析、Top20 名单） | `results/` |
-| 训练好的 3 个模型（joblib Pipeline） | `models/` |
+| 训练好的 3 个模型（joblib Pipeline，格式与重新训练说明见 [`models/README.md`](models/README.md)） | `models/` |
 | FastAPI 模型服务（2 个文件） | `serve/` |
 | MySQL 建库建表与种子数据 SQL | `sql/` |
 | Spring Boot 业务后端（Maven 工程） | `src/` |
@@ -40,7 +40,7 @@
 
 ## 数据与建模
 
-- **数据集**：Telco Customer Churn（和鲸社区公开数据集），7,043 行 × 21 列，流失率 26.54%。
+- **数据集**：Telco Customer Churn（IBM 公开样例数据，Kaggle [`blastchar/telco-customer-churn`](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)；来源、许可与字段说明见 [`data/README.md`](data/README.md)），7,043 行 × 21 列，流失率 26.54%。
 - **预处理**：修复 11 条 `TotalCharges` 空白串 → 分层 8:2 划分（训练 5,634 / 测试 1,409）→ `ColumnTransformer` 数值标准化 + 类别独热编码，全部封装进 `Pipeline`。
 - **特征**：19 个入模字段；随机森林默认阈值下特征重要性前五为 月付合同（0.160）、在网时长（0.118）、总消费（0.085）、两年合同（0.079）、无在线安全服务（0.071）。
 - **模型对比**（测试集，阈值 0.5）：
@@ -172,9 +172,9 @@ npm run dev
 ## 目录结构
 
 ```
-├── data/                 原始数据、清洗后数据、train/test 划分
+├── data/                 原始数据、清洗后数据、train/test 划分（来源、许可、字段见 data/README.md）
 ├── notebooks/            11 个 notebook（01 数据概览 → 11 防泄漏对照）
-├── models/               decision_tree / random_forest / svm_rbf（joblib Pipeline）
+├── models/               decision_tree / random_forest / svm_rbf（joblib Pipeline，说明见 models/README.md）
 ├── results/              12 个结果 CSV
 ├── docs/
 │   ├── figures/          图 1–图 11（matplotlib 输出，200 dpi）
@@ -191,6 +191,6 @@ npm run dev
 
 ## 说明
 
-- 数据集为 IBM 公开的 Telco Customer Churn 样例数据（经和鲸社区获取），仅用于学习与课程作品。
+- 数据集为 IBM 公开的 Telco Customer Churn 样例数据（Kaggle `blastchar/telco-customer-churn`），不含姓名、手机号、邮箱、住址等个人信息，仅用于学习与课程作品；来源与许可见 [`data/README.md`](data/README.md)。
 - 模型服务阈值（0.35 / 高风险 0.60）与风险因素规则位于 `serve/predictor.py` 顶部，修改后后端与前端会自动跟随。
-- `docs/` 下的实验记录为开发过程原文，其中可能保留当时的本机路径与调试输出。
+- `docs/` 下的实验记录为开发过程原文，已去除个人姓名与本机用户目录，保留了当时的工程目录名（`C:\xm1`）与调试输出。

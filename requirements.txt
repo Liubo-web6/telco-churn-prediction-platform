@@ -1,0 +1,10 @@
+# P1 数据分析依赖（版本与本地训练 / 保存模型的环境一致）
+pandas==3.0.6
+numpy==2.4.4
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+
+# 运行 notebooks（也可用 VS Code / PyCharm 自带的 Jupyter 内核）
+ipykernel==7.4.0
+jupyterlab>=4.0
