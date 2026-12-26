@@ -53,8 +53,8 @@ C:\xm1
 └── （后续新建）论文\               课程论文
 ```
 
-> 注：运行 notebook 时会在 `.cache\joblib\` 生成 joblib 临时目录（本机用户名含中文，joblib 默认临时目录会报 UnicodeEncodeError），可随时删除、下次运行自动重建；打包提交时不需要带上 `.cache\`。
-> 11 个 notebook 已带运行输出保存（执行序号 1，打开即可看到表和图），无需重新运行。
+> 注：notebook 内的路径均为仓库相对路径（`ROOT = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()`），clone 到任意目录后按 01 → 11 顺序 Run All 即可复现；运行输出（表和图）已清空以保持仓库轻量，结果见 `results\` 与 `docs\figures\`。
+> 运行 notebook 时 joblib 并行临时目录统一放在项目内 `.cache\joblib\`（避开中文用户名路径导致的 UnicodeEncodeError），可随时删除、下次运行自动重建。
 
 ## 三、数据集核查记录（2026-12-19）
 
