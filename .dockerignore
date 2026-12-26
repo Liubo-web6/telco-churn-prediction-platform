@@ -1,0 +1,20 @@
+# ===== 构建上下文排除（各服务镜像只 COPY 自己需要的目录）=====
+.cache
+.tools
+.vscode
+docs
+data
+notebooks
+sql
+# 前端依赖与构建产物（镜像内重新 npm ci + vite build）
+web/node_modules
+web/dist
+# 后端构建产物（镜像内重新 mvn package）
+src/target
+# 证书私钥不进构建上下文（运行时通过 compose 挂载）
+deploy/nginx/certs
+# 本地环境变量与说明文档
+.env
+*.md
+**/__pycache__
+**/*.pyc

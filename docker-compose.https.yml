@@ -1,0 +1,106 @@
+# ============================================================
+# 电信客户流失预测平台 · HTTPS 部署（P5）
+# 用法（在 C:\xm1 下）：
+#   1) 证书放到 deploy/nginx/certs/fullchain.pem 与 privkey.pem（见该目录 README.md）
+#   2) 修改 deploy/nginx/https.conf 里的 server_name 为你的域名
+#   3) docker compose -f docker-compose.https.yml up -d --build
+#   访问：https://localhost（HTTP 80 自动 301 跳到 HTTPS）
+# 说明：与 docker-compose.yml 内容基本相同，区别只在 web 服务：
+#   多映射 443 端口、站点配置换成 https.conf、挂载证书目录；
+#   两者项目名同为 churn-platform、数据卷同为 mysql-data，所以从 HTTP 版切换过来不会丢数据。
+# ============================================================
+name: churn-platform
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: churn-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  predict:
+    build:
+      context: .
+      dockerfile: deploy/predict/Dockerfile
+    image: churn-predict:1.0.0
+    container_name: churn-predict
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend/Dockerfile
+    image: churn-backend:1.0.0
+    container_name: churn-backend
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/churn_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      APP_PREDICT_BASE_URL: http://predict:8000
+      APP_JWT_SECRET: ${JWT_SECRET:-churn-platform-jwt-secret-key-2026-demo-only-please-change-in-production-0123456789}
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      predict:
+        condition: service_healthy
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web/Dockerfile
+    image: churn-web:1.0.0
+    container_name: churn-web
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      # 用 HTTPS 站点配置覆盖镜像里的 HTTP 配置
+      - ./deploy/nginx/https.conf:/etc/nginx/conf.d/default.conf:ro
+      # 证书目录（fullchain.pem / privkey.pem）
+      - ./deploy/nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --no-check-certificate https://127.0.0.1/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql-data:

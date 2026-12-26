@@ -1,0 +1,362 @@
+{
+ "dataset": {
+  "total": 7043,
+  "churnYes": 1869,
+  "churnNo": 5174,
+  "churnRate": 0.2654,
+  "train": 5634,
+  "test": 1409
+ },
+ "thresholds": {
+  "predict": 0.35,
+  "high": 0.6
+ },
+ "models": [
+  {
+   "name": "决策树",
+   "accuracy": 0.7537,
+   "precision": 0.5253,
+   "recall": 0.7487,
+   "f1": 0.6174,
+   "rocAuc": 0.8369,
+   "prAuc": 0.6246,
+   "cvAuc": 0.8323,
+   "cvStd": 0.0091
+  },
+  {
+   "name": "随机森林",
+   "accuracy": 0.7509,
+   "precision": 0.5201,
+   "recall": 0.7968,
+   "f1": 0.6294,
+   "rocAuc": 0.8421,
+   "prAuc": 0.6519,
+   "cvAuc": 0.8481,
+   "cvStd": 0.0096
+  },
+  {
+   "name": "SVM-RBF",
+   "accuracy": 0.7956,
+   "precision": 0.615,
+   "recall": 0.615,
+   "f1": 0.615,
+   "rocAuc": 0.8338,
+   "prAuc": 0.6304,
+   "cvAuc": 0.8424,
+   "cvStd": 0.0101
+  }
+ ],
+ "featureImportance": [
+  {
+   "feature": "Contract",
+   "importance": 0.2602
+  },
+  {
+   "feature": "tenure",
+   "importance": 0.1184
+  },
+  {
+   "feature": "OnlineSecurity",
+   "importance": 0.0964
+  },
+  {
+   "feature": "InternetService",
+   "importance": 0.0882
+  },
+  {
+   "feature": "TotalCharges",
+   "importance": 0.0851
+  },
+  {
+   "feature": "TechSupport",
+   "importance": 0.0831
+  },
+  {
+   "feature": "PaymentMethod",
+   "importance": 0.0518
+  },
+  {
+   "feature": "MonthlyCharges",
+   "importance": 0.0505
+  },
+  {
+   "feature": "OnlineBackup",
+   "importance": 0.0316
+  },
+  {
+   "feature": "StreamingMovies",
+   "importance": 0.0248
+  }
+ ],
+ "riskDistribution": [
+  {
+   "name": "高风险",
+   "value": 449
+  },
+  {
+   "name": "中风险",
+   "value": 290
+  },
+  {
+   "name": "低风险",
+   "value": 670
+  }
+ ],
+ "thresholdCurve": [
+  {
+   "threshold": 0.1,
+   "precision": 0.3335,
+   "recall": 0.9873,
+   "f1": 0.4986,
+   "cost": 3045
+  },
+  {
+   "threshold": 0.15,
+   "precision": 0.3547,
+   "recall": 0.9799,
+   "f1": 0.5209,
+   "cost": 2815
+  },
+  {
+   "threshold": 0.2,
+   "precision": 0.3748,
+   "recall": 0.9659,
+   "f1": 0.54,
+   "cost": 2664
+  },
+  {
+   "threshold": 0.25,
+   "precision": 0.4025,
+   "recall": 0.9438,
+   "f1": 0.5643,
+   "cost": 2515
+  },
+  {
+   "threshold": 0.3,
+   "precision": 0.4302,
+   "recall": 0.9191,
+   "f1": 0.5861,
+   "cost": 2425
+  },
+  {
+   "threshold": 0.35,
+   "precision": 0.4539,
+   "recall": 0.8957,
+   "f1": 0.6025,
+   "cost": 2391
+  },
+  {
+   "threshold": 0.4,
+   "precision": 0.4759,
+   "recall": 0.8669,
+   "f1": 0.6145,
+   "cost": 2422
+  },
+  {
+   "threshold": 0.45,
+   "precision": 0.5028,
+   "recall": 0.8415,
+   "f1": 0.6295,
+   "cost": 2429
+  },
+  {
+   "threshold": 0.5,
+   "precision": 0.5273,
+   "recall": 0.7933,
+   "f1": 0.6335,
+   "cost": 2608
+  },
+  {
+   "threshold": 0.55,
+   "precision": 0.5547,
+   "recall": 0.7458,
+   "f1": 0.6362,
+   "cost": 2795
+  },
+  {
+   "threshold": 0.6,
+   "precision": 0.5849,
+   "recall": 0.6796,
+   "f1": 0.6287,
+   "cost": 3116
+  },
+  {
+   "threshold": 0.65,
+   "precision": 0.629,
+   "recall": 0.6214,
+   "f1": 0.6252,
+   "cost": 3378
+  },
+  {
+   "threshold": 0.7,
+   "precision": 0.657,
+   "recall": 0.5431,
+   "f1": 0.5947,
+   "cost": 3839
+  },
+  {
+   "threshold": 0.75,
+   "precision": 0.6992,
+   "recall": 0.4308,
+   "f1": 0.5331,
+   "cost": 4532
+  },
+  {
+   "threshold": 0.8,
+   "precision": 0.7403,
+   "recall": 0.307,
+   "f1": 0.434,
+   "cost": 5341
+  },
+  {
+   "threshold": 0.85,
+   "precision": 0.8087,
+   "recall": 0.1866,
+   "f1": 0.3033,
+   "cost": 6146
+  },
+  {
+   "threshold": 0.9,
+   "precision": 0.8776,
+   "recall": 0.0288,
+   "f1": 0.0557,
+   "cost": 7266
+  }
+ ],
+ "leakage": [
+  {
+   "name": "① 正确：Pipeline 折内 fit",
+   "note": "无泄漏（基线）",
+   "auc": 0.8472,
+   "f1": 0.6335
+  },
+  {
+   "name": "② 泄漏：预处理全量 fit",
+   "note": "标准化/编码看过测试集",
+   "auc": 0.8472,
+   "f1": 0.6332
+  },
+  {
+   "name": "③ 泄漏：先过采样再 CV",
+   "note": "同一客户同时进训练折和验证折",
+   "auc": 0.8777,
+   "f1": 0.8029
+  },
+  {
+   "name": "④ 正确：折内过采样",
+   "note": "每折只采样训练折",
+   "auc": 0.8445,
+   "f1": 0.6324
+  }
+ ],
+ "learningCurve": [
+  {
+   "model": "决策树",
+   "size": 450,
+   "trainAuc": 0.8913,
+   "valAuc": 0.7821
+  },
+  {
+   "model": "决策树",
+   "size": 1261,
+   "trainAuc": 0.8677,
+   "valAuc": 0.7963
+  },
+  {
+   "model": "决策树",
+   "size": 2073,
+   "trainAuc": 0.8636,
+   "valAuc": 0.8142
+  },
+  {
+   "model": "决策树",
+   "size": 2884,
+   "trainAuc": 0.8598,
+   "valAuc": 0.8196
+  },
+  {
+   "model": "决策树",
+   "size": 3695,
+   "trainAuc": 0.8551,
+   "valAuc": 0.8273
+  },
+  {
+   "model": "决策树",
+   "size": 4507,
+   "trainAuc": 0.853,
+   "valAuc": 0.8323
+  },
+  {
+   "model": "随机森林",
+   "size": 450,
+   "trainAuc": 0.9428,
+   "valAuc": 0.834
+  },
+  {
+   "model": "随机森林",
+   "size": 1261,
+   "trainAuc": 0.9232,
+   "valAuc": 0.8406
+  },
+  {
+   "model": "随机森林",
+   "size": 2073,
+   "trainAuc": 0.9175,
+   "valAuc": 0.8434
+  },
+  {
+   "model": "随机森林",
+   "size": 2884,
+   "trainAuc": 0.9105,
+   "valAuc": 0.846
+  },
+  {
+   "model": "随机森林",
+   "size": 3695,
+   "trainAuc": 0.9038,
+   "valAuc": 0.847
+  },
+  {
+   "model": "随机森林",
+   "size": 4507,
+   "trainAuc": 0.8992,
+   "valAuc": 0.8478
+  },
+  {
+   "model": "SVM-RBF",
+   "size": 450,
+   "trainAuc": 0.8555,
+   "valAuc": 0.8339
+  },
+  {
+   "model": "SVM-RBF",
+   "size": 1261,
+   "trainAuc": 0.8453,
+   "valAuc": 0.837
+  },
+  {
+   "model": "SVM-RBF",
+   "size": 2073,
+   "trainAuc": 0.849,
+   "valAuc": 0.8388
+  },
+  {
+   "model": "SVM-RBF",
+   "size": 2884,
+   "trainAuc": 0.849,
+   "valAuc": 0.8418
+  },
+  {
+   "model": "SVM-RBF",
+   "size": 3695,
+   "trainAuc": 0.848,
+   "valAuc": 0.8422
+  },
+  {
+   "model": "SVM-RBF",
+   "size": 4507,
+   "trainAuc": 0.8492,
+   "valAuc": 0.8424
+  }
+ ]
+}

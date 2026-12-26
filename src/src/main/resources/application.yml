@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: churn-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 本地开发默认连 127.0.0.1:3306；Docker 部署时由环境变量 SPRING_DATASOURCE_URL 覆盖为 jdbc:mysql://mysql:3306/churn_db...
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://127.0.0.1:3306/churn_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+# 业务配置
+app:
+  # P2 模型服务（FastAPI）地址；Docker 部署时由环境变量 APP_PREDICT_BASE_URL 覆盖为 http://predict:8000
+  predict:
+    base-url: ${APP_PREDICT_BASE_URL:http://127.0.0.1:8000}
+  # JWT 配置（本地演示用；生产环境通过环境变量 APP_JWT_SECRET 覆盖，至少 64 位）
+  jwt:
+    secret: ${APP_JWT_SECRET:churn-platform-jwt-secret-key-2026-demo-only-please-change-in-production-0123456789}
+    expire-hours: 12

@@ -1,0 +1,21 @@
+﻿排名,customerID,流失概率,风险等级,合同类型,在网月数,网络服务,支付方式,技术支持,月消费,实际流失（复盘用）
+1,0295-PPHDO,0.9275,高风险,Month-to-month,1,Fiber optic,Electronic check,No,95.45,是
+2,5178-LMXOP,0.9246,高风险,Month-to-month,1,Fiber optic,Electronic check,No,95.1,是
+3,1069-XAIEM,0.9231,高风险,Month-to-month,1,Fiber optic,Electronic check,No,85.05,是
+4,9248-OJYKK,0.9143,高风险,Month-to-month,1,Fiber optic,Electronic check,No,76.45,是
+5,2609-IAICY,0.9099,高风险,Month-to-month,1,Fiber optic,Electronic check,No,77.15,是
+6,9057-SIHCH,0.9093,高风险,Month-to-month,3,Fiber optic,Electronic check,No,96.6,是
+7,6023-YEBUP,0.9090,高风险,Month-to-month,3,Fiber optic,Electronic check,No,100.95,是
+8,4415-IJZTP,0.9085,高风险,Month-to-month,1,Fiber optic,Electronic check,No,74.5,是
+9,2545-EBUPK,0.9076,高风险,Month-to-month,2,Fiber optic,Electronic check,No,84.05,否
+10,3722-WPXTK,0.9068,高风险,Month-to-month,1,Fiber optic,Electronic check,No,88.35,是
+11,0970-ETWGE,0.9065,高风险,Month-to-month,1,Fiber optic,Electronic check,No,89.55,是
+12,1143-NMNQJ,0.9058,高风险,Month-to-month,2,Fiber optic,Electronic check,No,85.7,是
+13,2514-GINMM,0.9053,高风险,Month-to-month,1,Fiber optic,Electronic check,No,79.5,是
+14,6861-XWTWQ,0.9025,高风险,Month-to-month,7,Fiber optic,Electronic check,No,99.25,是
+15,8884-ADFVN,0.9015,高风险,Month-to-month,7,Fiber optic,Electronic check,No,101.95,是
+16,8161-QYMTT,0.9007,高风险,Month-to-month,7,Fiber optic,Electronic check,No,94.1,否
+17,8375-DKEBR,0.9002,高风险,Month-to-month,1,Fiber optic,Electronic check,No,69.6,是
+18,4750-ZRXIU,0.8973,高风险,Month-to-month,4,Fiber optic,Electronic check,No,84.6,是
+19,8593-WHYHV,0.8967,高风险,Month-to-month,3,Fiber optic,Electronic check,No,85.3,是
+20,4927-WWOOZ,0.8965,高风险,Month-to-month,2,Fiber optic,Electronic check,No,91.45,否
