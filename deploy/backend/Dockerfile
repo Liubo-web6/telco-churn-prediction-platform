@@ -1,6 +1,6 @@
 # ============================================================
 # P3 业务后端镜像（SpringBoot 3.5 + MyBatis-Plus + JWT）
-# 构建上下文：项目根目录 C:\xm1
+# 构建上下文：仓库根目录（docker compose 自动使用项目根目录）
 #   docker build -f deploy/backend/Dockerfile -t churn-backend .
 # 多阶段构建：Maven 编译打包 → 只把可执行 jar 拷进 JRE 运行时镜像
 # ============================================================

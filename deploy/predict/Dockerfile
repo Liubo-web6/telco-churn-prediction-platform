@@ -1,6 +1,6 @@
 # ============================================================
 # P2 模型服务镜像（FastAPI + 随机森林）
-# 构建上下文：项目根目录 C:\xm1
+# 构建上下文：仓库根目录（docker compose 自动使用项目根目录）
 #   docker build -f deploy/predict/Dockerfile -t churn-predict .
 # 只 COPY 推理必需的 3 份内容：serve/、models/、results/ 中两个 CSV
 # ============================================================

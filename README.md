@@ -2,8 +2,6 @@
 
 > 从 7,043 条电信客户数据出发，完成 **数据清洗 → EDA → 特征工程 → 三模型对比 → 成本敏感阈值 → 防泄漏实验**，再把模型封装成 **FastAPI 服务 + MySQL + Spring Boot 后端 + Vue 3 前端** 的可演示系统。
 
-![首页看板](docs/screenshots/dashboard.png)
-
 **项目亮点**
 
 - **三种模型对比**：决策树、随机森林、SVM-RBF 统一用 `Pipeline` 封装预处理（只在训练折内拟合），按 8:2 分层划分，5 折分层交叉验证 + 网格搜索调参。
@@ -11,6 +9,14 @@
 - **成本敏感阈值**：在折外预测（OOF）上按「漏判代价 5 : 误报代价 1」选定阈值 **0.35**，召回率从 0.797 提升到 **0.882**，374 名流失客户漏判从 76 降到 **44**。
 - **防泄漏对照实验**：量化「先过采样再交叉验证」会把 CV F1 从 0.6335 虚高到 0.8029（+0.169）。
 - **完整系统**：MySQL 4 张表、12 个业务接口、4 个模型服务接口、5 个前端页面；每次预测追加落库，按「每客户取最新一条」生成风险名单。
+
+**核心结果**
+
+| 模型评估：三模型 ROC 曲线（测试集 1,409 人） | 系统界面：首页看板（FastAPI + MySQL + Spring Boot + Vue 3） |
+|---|---|
+| ![三模型 ROC 曲线](docs/figures/图6_ROC曲线.png) | ![首页看板](docs/screenshots/dashboard.png) |
+
+> 更多图表：[PR 曲线](docs/figures/图7_PR曲线.png)、[阈值分析](docs/figures/图10_阈值分析.png)；更多界面：[风险名单](docs/screenshots/risk.png)、[单条预测](docs/screenshots/predict.png)、[模型信息](docs/screenshots/model.png)。
 
 ## 快速导航
 
@@ -28,6 +34,18 @@
 | Vue 3 前端（5 个页面） | `web/` |
 | 部署配置（Docker Compose / Nginx，可选） | `deploy/`、`docker-compose*.yml` |
 | 开发过程记录（详细版） | `docs/开发记录.md`、`docs/实验记录.md`、`docs/实验记录2.md` |
+
+## 模块分工
+
+| 目录 | 技术 | 负责什么 |
+|---|---|---|
+| `notebooks/` | Jupyter + pandas / scikit-learn | **数据分析与建模**：数据加载与质量核查、清洗与 EDA、特征工程、三模型训练调参、阈值分析、防泄漏对照，共 11 个 notebook |
+| `serve/` | FastAPI + joblib | **模型推理服务**：常驻加载 `models/random_forest.joblib` Pipeline，提供 `/health`、`/model-info`、`/predict`、`/predict/batch` 4 个推理接口；不连数据库，不做业务鉴权 |
+| `src/` | Spring Boot 3 + MyBatis-Plus | **业务后端**：JWT 登录鉴权、客户/预测/看板/模型信息 12 个 REST 接口；负责 MySQL 读写并调用 `serve/` 推理（含超时与 503 降级），自身不训练模型、不直接加载 joblib |
+| `web/` | Vue 3 + Vite | **前端展示**：登录、首页看板、风险名单、流失预测、模型信息 5 个页面 |
+| `sql/` | MySQL 8 | 4 张表的建表脚本与演示种子数据 |
+
+一句话数据流：`web` → `src`（鉴权 + 业务 + 落库）→ `serve`（加载 `models/` 推理）→ 返回流失概率、风险等级与风险因素，由 `src` 写入 `prediction_record` 并在看板、风险名单展示。
 
 ## 系统架构
 
@@ -193,4 +211,4 @@ npm run dev
 
 - 数据集为 IBM 公开的 Telco Customer Churn 样例数据（Kaggle `blastchar/telco-customer-churn`），不含姓名、手机号、邮箱、住址等个人信息，仅用于学习与课程作品；来源与许可见 [`data/README.md`](data/README.md)。
 - 模型服务阈值（0.35 / 高风险 0.60）与风险因素规则位于 `serve/predictor.py` 顶部，修改后后端与前端会自动跟随。
-- `docs/` 下的实验记录为开发过程原文，已去除个人姓名与本机用户目录，保留了当时的工程目录名（`C:\xm1`）与调试输出。
+- `docs/` 下的实验记录为开发过程原文，已去除个人姓名与本机用户目录，仅保留方法与结果记录。

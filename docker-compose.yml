@@ -1,6 +1,6 @@
 # ============================================================
 # 电信客户流失预测平台 · 一键部署（P5）
-# 用法（在 C:\xm1 下）：
+# 用法（在仓库根目录下）：
 #   docker compose up -d --build      启动 / 重新构建并启动
 #   docker compose ps                 查看四个容器状态（等都变成 healthy）
 #   docker compose logs -f backend    看某个服务日志

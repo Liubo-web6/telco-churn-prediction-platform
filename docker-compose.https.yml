@@ -1,6 +1,6 @@
 # ============================================================
 # 电信客户流失预测平台 · HTTPS 部署（P5）
-# 用法（在 C:\xm1 下）：
+# 用法（在仓库根目录下）：
 #   1) 证书放到 deploy/nginx/certs/fullchain.pem 与 privkey.pem（见该目录 README.md）
 #   2) 修改 deploy/nginx/https.conf 里的 server_name 为你的域名
 #   3) docker compose -f docker-compose.https.yml up -d --build
